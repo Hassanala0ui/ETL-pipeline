@@ -76,9 +76,9 @@ def load(connection: oracledb.Connection, data: petl.Table) -> None:
     # Insérer dans le staging
     rows = list(petl.toarray(data))
     cursor.executemany(
-        "INSERT INTO expenses_staging (dates, usd, rate, cad) VALUES (:1, :2, :3, :4)",
-        rows
-    )
+    "INSERT INTO expenses_staging (dates, rate, usd, cad) VALUES (:1, :2, :3, :4)",
+    rows
+)   
     logger.info(f"{cursor.rowcount} lignes insérées dans le staging.")
 
     # Appeler la procédure de transformation PL/SQL
