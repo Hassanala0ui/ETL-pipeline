@@ -1,0 +1,4 @@
+oracledb
+petl
+openpyxl
+requests
